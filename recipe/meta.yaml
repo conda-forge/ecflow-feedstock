@@ -10,6 +10,8 @@ source:
   fn: {{ name }}-{{ version }}-Source.tar.gz
   url: https://confluence.ecmwf.int/download/attachments/8650755/{{ name }}-{{ version }}-Source.tar.gz
   sha256: 84c7efe001ff293498d8313440c91f57596cd404d3391c5ed8777888b32e55e7
+  patches:
+    - python-development-module.patch
 
 build:
   number: 1
@@ -20,7 +22,7 @@ requirements:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - pybind11
-    - cmake
+    - cmake >=3.18
     - make
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
@@ -41,6 +43,8 @@ requirements:
     - libxcrypt  # [linux]
 
 test:
+  imports:
+    - ecflow
   commands:
     - ecflow_client --help
     - ecflow_server --help
